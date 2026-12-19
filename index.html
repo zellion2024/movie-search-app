@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieSearch — Find Your Next Movie</title>
+  <meta name="description" content="Search millions of movies with the OMDB API. Clean, fast, professional movie search." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-mark"><i class="fa-solid fa-clapperboard"></i></span>
+        <span class="nav__logo-text">Movie<span class="text--accent">Search</span></span>
+      </a>
+      <ul class="nav__links">
+        <li><a class="nav__link" href="#search">Search</a></li>
+        <li><a class="nav__link" href="#results">Movies</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ SEARCH / HERO ============ -->
+    <section class="hero" id="search">
+      <div class="container hero__inner">
+        <h1 class="hero__title">Find your next <span class="text--accent">movie night</span> pick.</h1>
+        <p class="hero__para">
+          Search millions of titles powered by the OMDB API — posters, years, and details,
+          loaded dynamically as you explore.
+        </p>
+        <form class="search" id="searchForm" role="search">
+          <i class="fa-solid fa-magnifying-glass search__icon"></i>
+          <input
+            class="search__input"
+            id="searchInput"
+            type="text"
+            placeholder="Search for a movie… try “Batman”"
+            aria-label="Search for a movie"
+            autocomplete="off"
+          />
+          <button class="btn btn--accent search__button" type="submit">Search</button>
+        </form>
+        <div class="hero__quick">
+          <span class="hero__quick-label">Popular:</span>
+          <button class="chip" type="button" data-query="Avengers">Avengers</button>
+          <button class="chip" type="button" data-query="Harry Potter">Harry Potter</button>
+          <button class="chip" type="button" data-query="Star Wars">Star Wars</button>
+          <button class="chip" type="button" data-query="Spider-Man">Spider-Man</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="results container" id="results">
+      <div class="results__bar">
+        <h2 class="results__title" id="resultsTitle">Featured movies</h2>
+        <label class="results__sort">
+          <span>Sort by</span>
+          <select id="sortSelect" aria-label="Sort results">
+            <option value="relevance">Relevance</option>
+            <option value="year-desc">Year — newest first</option>
+            <option value="year-asc">Year — oldest first</option>
+            <option value="title-asc">Title — A to Z</option>
+            <option value="title-desc">Title — Z to A</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="results__count" id="resultsCount" aria-live="polite"></p>
+
+      <div class="spinner" id="spinner" hidden>
+        <div class="spinner__ring"></div>
+        <p>Loading movies…</p>
+      </div>
+
+      <div class="movies" id="moviesGrid"></div>
+
+      <p class="state" id="stateMessage" hidden></p>
+
+      <div class="loadmore">
+        <button class="btn btn--accent" id="loadMoreBtn" type="button" hidden>Load More Movies</button>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about container" id="about">
+      <h2 class="section__title">Built with a real API</h2>
+      <p class="section__para">
+        Every result on this page is fetched live from the
+        <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDB API</a>.
+        Searches run asynchronously, results render dynamically, and “Load More” pulls the
+        next page of results without reloading the page.
+      </p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="nav__logo-text">Movie<span class="text--accent">Search</span></span>
+      <p class="footer__para">Data provided by the OMDB API. Built as a take-home interview project.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
